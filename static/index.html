@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub - Student Management System</title>
+    <link rel="stylesheet" href="/static/style.css?v=5">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <h2>StudentHub</h2>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="/" class="nav-link active">▦ Dashboard</a>
+            <a href="#students" class="nav-link">♙ Students</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System Manager</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Manage your student records.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-indicator"></span>
+                <span>System Online</span>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <span class="welcome-label">STUDENT MANAGEMENT SYSTEM</span>
+                <h2>Welcome to StudentHub</h2>
+                <p>Your centralized platform for managing student information.</p>
+            </div>
+            <div class="welcome-icon">🎓</div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Students</span>
+                    <div class="stat-icon blue">♙</div>
+                </div>
+                <h2 id="totalStudents">0</h2>
+                <p>Registered student records</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>System Status</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+                <h2 class="status">Online</h2>
+                <p>StudentHub is running</p>
+            </div>
+
+        </section>
+
+        <section class="student-section" id="students">
+
+            <div class="section-header">
+                <div>
+                    <h2>Student Records</h2>
+                    <p>View, add, edit, and delete student records.</p>
+                </div>
+
+                <button id="addStudentBtn" class="primary-btn">
+                    + Add Student
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>FIRST NAME</th>
+                            <th>LAST NAME</th>
+                            <th>EMAIL ADDRESS</th>
+                            <th>COURSE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyMessage" class="empty-message">
+                <div class="empty-icon">📋</div>
+                <h3>No student records found</h3>
+                <p>Click the Add Student button to register your first student.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>StudentHub © 2026</span>
+            <span>Powered by FastAPI and PostgreSQL</span>
+        </footer>
+
+    </main>
+
+    <div class="modal" id="studentModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Add New Student</h2>
+                    <p>Fill in the student's information.</p>
+                </div>
+
+                <button type="button" id="closeModal" class="close-btn">×</button>
+            </div>
+
+            <form id="studentForm">
+
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" placeholder="Enter first name" required>
+
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" placeholder="Enter last name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter email address" required>
+
+                <label for="course">Course</label>
+                <input type="text" id="course" placeholder="Enter course" required>
+
+                <div class="form-buttons">
+                    <button type="button" id="cancelBtn" class="cancel-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Save Student
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=5"></script>
+
+</body>
+</html>
